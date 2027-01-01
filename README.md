@@ -1,29 +1,39 @@
 # 💫 Aurora Forecast
 
-## ** ABOUT **
+Search for a place and see the current chance of an aurora there.
 
-In the Aurora Forecast app, users can swiftly identify the current probability of observing an aurora in a specified region. It leverages data from the SWPC NOAA service to provide real-time aurora forecasts based on geographic coordinates.
+**Live site:** https://aurora-forecast.vercel.app/
 
-### Features
+## Features
 
-- Dynamic Aurora Forecasting: Enables users to search for a specific location and find out the current likelihood of experiencing the aurora phenomena.
-- Real-time Updates: Uses the React useEffect hook to fetch the latest aurora data when the component mounts or the geographic coordinates change.
-- Coordinate Mapping: Utilizes coordinate manipulation to map longitude and latitude to the data structure used in the SWPC NOAA dataset.
-- Visual Representation: Offers a graphical representation of aurora possibilities through a gradient progress bar that portrays the percentage probability of witnessing an aurora.
+- Search for any city or region with Mapbox
+- See the latest aurora forecast for that location, using NOAA data
+- View the result as a percentage and a progress bar
+- Keeps your last location after a page reload
 
-### The aim of this project
+## Built with
 
-The aim of this project was to learn how to fetch an API using React. Also, because I wanted to learn how to use Redux.
-
-### Some of the challenges I faced through this project
-
-Getting the latitude and longitude of the region searched on Map Box, and finding and extracting the kp from the SWPC NOAA dataset was challenging.
-
-### The technologies I used for this app
-
-- React
-- RTK
-- Mapbox
-- API
-- tailwind
+- React 19
+- Redux Toolkit
+- Tailwind CSS 4
+- Vite 8
+- Mapbox Geocoding API
+- NOAA SWPC aurora data
 - Vercel
+
+## Why I built it
+
+I built this project in 2023 to learn how to fetch data from an API in React and manage state with Redux.
+
+## Challenges
+
+**Matching two coordinate systems.** Mapbox uses longitudes from -180 to 180, but the NOAA data uses 0 to 359. My first version converted western longitudes incorrectly, so places in Canada and the US showed the forecast for a different location. I found and fixed this when I updated the project in 2027.
+
+## Run it locally
+
+Requires Node.js 24.
+
+```bash
+npm install
+npm run dev
+```
