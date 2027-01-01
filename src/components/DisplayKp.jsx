@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 const URL = 'https://services.swpc.noaa.gov/json/ovation_aurora_latest.json';
@@ -102,7 +102,7 @@ const DisplayKp = () => {
 
         <div className="w-full bg-white rounded-full h-7 dark:bg-gray-600 mt-7">
           <div
-            className="bg-gradient-to-r from-purple-400 to-green-400 bg-opacity-60 h-7 rounded-full"
+            className="bg-linear-to-r from-purple-400 to-green-400 bg-opacity-60 h-7 rounded-full"
             style={showdDisplay !== null ? { width: showdDisplay } : {}}></div>
         </div>
       </div>

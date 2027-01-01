@@ -1,5 +1,3 @@
-import React from 'react';
-
 const Header = () => {
   return (
     <header className="flex items-center w-full h-[5rem] md:h-20">
