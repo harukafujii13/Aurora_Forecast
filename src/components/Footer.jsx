@@ -1,5 +1,3 @@
-import React from 'react';
-
 const Footer = () => {
   return (
     <div className="py-8 bottom-0 w-screen text-white font-main">
