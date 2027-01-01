@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 
-const URL = 'https://services.swpc.noaa.gov/json/ovation_aurora_latest.json';
+const URL = "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json";
 
 const findKp = ({ long, lat, result }) => {
   // console.log(long, lat);
@@ -37,8 +37,11 @@ const DisplayKp = () => {
   const lat = useSelector((state) => state.latitude);
 
   const [showdDisplay, setShowDisplay] = useState(null);
+  const hasLocation = long != null && lat != null;
 
   useEffect(() => {
+    if (!hasLocation) return;
+
     const fetchData = async () => {
       const response = await fetch(URL);
       const result = await response.json();
@@ -47,38 +50,38 @@ const DisplayKp = () => {
 
       switch (true) {
         case kpValue === 0:
-          kpValue = '0%';
+          kpValue = "0%";
           break;
         case kpValue === 1:
-          kpValue = '10%';
+          kpValue = "10%";
           break;
         case kpValue === 2:
-          kpValue = '20%';
+          kpValue = "20%";
           break;
         case kpValue === 3:
-          kpValue = '30%';
+          kpValue = "30%";
           break;
         case kpValue === 4:
-          kpValue = '40%';
+          kpValue = "40%";
           break;
         case kpValue === 5:
-          kpValue = '50%';
+          kpValue = "50%";
           break;
         case kpValue === 6:
-          kpValue = '60%';
+          kpValue = "60%";
           break;
         case kpValue === 7:
-          kpValue = '70%';
+          kpValue = "70%";
           break;
         case kpValue === 8:
-          kpValue = '80%';
+          kpValue = "80%";
           break;
         case kpValue >= 9:
-          kpValue = '90%';
+          kpValue = "90%";
           break;
         default:
           // console.log(kpValue);
-          kpValue = '?';
+          kpValue = "?";
 
           break;
       }
@@ -88,7 +91,7 @@ const DisplayKp = () => {
     };
 
     fetchData();
-  }, [long, lat]);
+  }, [long, lat, hasLocation]);
 
   return (
     setShowDisplay !== null && (
@@ -97,13 +100,15 @@ const DisplayKp = () => {
           CURRENT POSSIBILITIES
         </p>
         <p className="lg:text-8xl md:text-8xl text-7xl text-murrey font-bold font-main my-[3rem] ">
-          {showdDisplay}
+          {hasLocation ? showdDisplay : "–"}
         </p>
 
         <div className="w-full bg-white rounded-full h-7 dark:bg-gray-600 mt-7">
           <div
             className="bg-linear-to-r from-purple-400 to-green-400 bg-opacity-60 h-7 rounded-full"
-            style={showdDisplay !== null ? { width: showdDisplay } : {}}></div>
+            style={{
+              width: hasLocation && showdDisplay ? showdDisplay : 0,
+            }}></div>
         </div>
       </div>
     )
